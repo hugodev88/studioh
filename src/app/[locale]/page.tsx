@@ -3,6 +3,7 @@ import { Services } from "@/components/home/services";
 import { Showcase } from "@/components/home/showcase";
 import { Process } from "@/components/home/process";
 import { CTA } from "@/components/home/cta";
+import { AboutPreview } from "@/components/home/about-preview";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Hero />
       <Services />
       <Showcase />
+      <AboutPreview />
       <Process />
       <CTA />
     </main>

@@ -166,6 +166,28 @@
 body {
   background: var(--studio-bg);
   color: #f8fafc;
+  overflow-x: hidden;
+}
+
+main,
+section,
+footer {
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  :where(a, button) {
+    min-height: 44px;
+  }
 }
 
 .studio-shell {

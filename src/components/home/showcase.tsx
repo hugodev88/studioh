@@ -17,8 +17,8 @@ export function Showcase() {
           <Link href={locale === "es" ? "/proyectos" : "/projects"} className="hidden items-center gap-2 text-sm text-violet-300 sm:flex">{t("all")} <ArrowUpRight size={16} /></Link>
         </div>
         <div className="relative overflow-hidden rounded-xl border border-dashed border-violet-400/30 bg-[#151b2b]">
-          <div className="relative aspect-[16/8] w-full opacity-50 sm:aspect-[16/7]">
-            <Image src="/images/hero-architecture.png" alt={t("imageAlt")} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />
+          <div className="relative aspect-[16/10] w-full opacity-50 sm:aspect-[16/7]">
+            <Image src="/home-services-seo.png" alt={t("imageAlt")} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#151b2b] via-[#151b2b]/70 to-transparent" />
           </div>
           <div className="absolute inset-0 flex items-center px-8 sm:px-14">

@@ -65,16 +65,15 @@ export function Header() {
         <Link
           href="/"
           aria-label="STUDIO H"
-          className="flex w-fit items-center gap-1.5 text-lg font-black tracking-[0.04em] text-white"
+          className="flex w-fit items-center"
         >
-          <span>STUDIO</span>
           <Image
-            src="/h-logo.png"
-            alt=""
-            width={40}
-            height={40}
+            src="/studioh-logo.png"
+            alt="STUDIO H"
+            width={2048}
+            height={658}
             priority
-            className="size-9 object-contain"
+            className="h-10 w-auto object-contain"
           />
         </Link>
 

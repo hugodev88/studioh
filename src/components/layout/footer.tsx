@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 import { Mail, Phone } from "lucide-react";
+import Image from "next/image";
 
 export function Footer() {
   const locale = useLocale();
@@ -10,12 +11,13 @@ export function Footer() {
     <footer className="border-t border-white/[0.07] bg-[#090d16]">
       <div className="site-container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.25fr_0.65fr_1fr_1fr]">
         <div>
-          <div className="mb-5 text-xl font-black">
-            <span className="mr-1 font-light italic text-violet-400">
-              {"//"}
-            </span>
-            STUDIO H
-          </div>
+          <Image
+            src="/studioh-logo.png"
+            alt="STUDIO H"
+            width={2048}
+            height={658}
+            className="mb-5 h-10 w-auto object-contain"
+          />
           <p className="max-w-xs text-sm leading-6 text-slate-400">
             {t("description")}
           </p>

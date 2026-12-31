@@ -45,14 +45,14 @@ export default async function ServicesPage() {
             {plans.map((plan) => (
               <article
                 key={plan.id}
-                className={`relative flex flex-col border p-6 sm:p-7 ${
+                className={`card-lift relative flex flex-col rounded-lg border p-6 sm:p-7 ${
                   plan.recommended
                     ? "border-violet-400/55 bg-[#202844]"
                     : "border-white/[0.09] bg-[#151b2b]"
                 }`}
               >
                 {plan.recommended && (
-                  <span className="mb-5 inline-flex w-fit items-center border border-violet-300/30 bg-violet-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-200">
+                  <span className="absolute left-1/2 top-0 inline-flex -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_0_24px_rgba(168,85,247,0.55)]">
                     {t("packages.recommended")}
                   </span>
                 )}
@@ -101,7 +101,7 @@ export default async function ServicesPage() {
                 <Link
                   href={`/contacto?paquete=${plan.id}`}
                   data-package={plan.id}
-                  className={`mt-6 inline-flex min-h-11 items-center justify-center px-4 py-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
+                  className={`mt-6 inline-flex min-h-11 items-center justify-center rounded-md px-4 py-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
                     plan.recommended
                       ? "bg-violet-600 text-white hover:bg-violet-500"
                       : "border border-white/15 text-white hover:border-violet-300/50 hover:bg-violet-400/10"

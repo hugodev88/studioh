@@ -10,8 +10,8 @@ export default function Home() {
     <main>
       <Hero />
       <Services />
-      <Showcase />
       <AboutPreview />
+      <Showcase />
       <Process />
       <CTA />
     </main>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
@@ -82,7 +82,9 @@ export function Header() {
           className="hidden items-center justify-self-center gap-7 xl:flex"
           aria-label="Primary navigation"
         >
-          {routes.slice(0, 4).map((route) => {
+          {routes
+            .filter((route) => route.key !== "about")
+            .map((route) => {
             const href = route[locale as "es" | "en"];
             const active = pathname === href;
             return (
@@ -101,14 +103,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-self-end gap-1 sm:gap-2 lg:col-start-3">
-          <a
-            href="tel:+523314898447"
-            aria-label="+52 33 1489 8447"
-            className="hidden h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-violet-200 xl:flex"
-          >
-            <Phone size={16} aria-hidden="true" className="text-violet-300" />
-            +52 33 1489 8447
-          </a>
           <div className="relative" ref={languageRef}>
             <button
               ref={languageTriggerRef}
@@ -179,7 +173,9 @@ export function Header() {
       {open && (
         <nav className="border-t border-white/[0.07] bg-[#0b0f19] px-4 py-5 lg:hidden">
           <div className="mx-auto flex max-w-xl flex-col gap-1">
-            {routes.map((route) => (
+            {routes
+              .filter((route) => route.key !== "about")
+              .map((route) => (
               <Link
                 key={route.key}
                 href={route[locale as "es" | "en"]}
@@ -189,13 +185,6 @@ export function Header() {
                 {t(`navigation.${route.key}`)}
               </Link>
             ))}
-            <a
-              href="tel:+523314898447"
-              className="flex min-h-11 items-center gap-2 rounded-md px-3 py-3 text-sm text-violet-200"
-            >
-              <Phone size={16} aria-hidden="true" />
-              +52 33 1489 8447
-            </a>
           </div>
         </nav>
       )}

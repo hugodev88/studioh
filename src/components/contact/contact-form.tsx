@@ -128,7 +128,7 @@ export function ContactForm() {
         </aside>
         <form
           onSubmit={submit}
-          className="relative grid content-start gap-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0C1322]/80 p-6 shadow-[0_0_55px_rgba(124,58,237,0.10)] backdrop-blur-md sm:p-8 lg:p-10"
+          className="contact-form relative grid content-start gap-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0C1322]/80 p-6 shadow-[0_0_55px_rgba(124,58,237,0.10)] backdrop-blur-md sm:p-8 lg:p-10"
           noValidate
         >
           <div

@@ -184,6 +184,19 @@ img {
   outline-offset: 3px;
 }
 
+.contact-form {
+  color-scheme: dark;
+}
+
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form input:-webkit-autofill:active {
+  -webkit-box-shadow: inset 0 0 0 1000px #141224 !important;
+  box-shadow: inset 0 0 0 1000px #141224 !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
 @media (pointer: coarse) {
   :where(a, button) {
     min-height: 44px;

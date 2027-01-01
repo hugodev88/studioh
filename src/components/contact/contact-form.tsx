@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -10,6 +10,16 @@ export function ContactForm() {
   const t = useTranslations("Contact");
   const [status, setStatus] = useState<"idle" | "prepared">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const privacyDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = privacyDialogRef.current;
+    if (!dialog) return;
+
+    if (privacyOpen && !dialog.open) dialog.showModal();
+    if (!privacyOpen && dialog.open) dialog.close();
+  }, [privacyOpen]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -17,26 +27,39 @@ export function ContactForm() {
     const values = {
       name: String(form.get("name") ?? "").trim(),
       email: String(form.get("email") ?? "").trim(),
+      phone: String(form.get("phone") ?? "").trim(),
       company: String(form.get("company") ?? "").trim(),
       projectType: String(form.get("projectType") ?? "").trim(),
       message: String(form.get("message") ?? "").trim(),
+      privacyAccepted: form.get("privacyAccepted") === "on",
     };
     const nextErrors: Record<string, string> = {};
     if (!values.name) nextErrors.name = t("validation.name");
     if (!values.email) nextErrors.email = t("validation.email");
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
       nextErrors.email = t("validation.emailInvalid");
+    if (
+      values.phone &&
+      (!/^\+?[\d\s().-]+$/.test(values.phone) ||
+        values.phone.replace(/\D/g, "").length < 7 ||
+        values.phone.replace(/\D/g, "").length > 15)
+    )
+      nextErrors.phone = t("validation.phoneInvalid");
     if (!values.projectType)
       nextErrors.projectType = t("validation.projectType");
     if (!values.message) nextErrors.message = t("validation.message");
+    if (!values.privacyAccepted)
+      nextErrors.privacyAccepted = t("validation.privacyAccepted");
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
     const body = [
       `${t("form.name")}: ${values.name}`,
       `${t("form.email")}: ${values.email}`,
+      `${t("form.phone")}: ${values.phone || "-"}`,
       `${t("form.company")}: ${values.company || "-"}`,
       `${t("form.projectType")}: ${values.projectType}`,
+      `${t("privacy.acceptance")}: ${t("privacy.accepted")}`,
       "",
       values.message,
     ].join("\n");
@@ -106,7 +129,7 @@ export function ContactForm() {
         <form
           onSubmit={submit}
           className="relative grid content-start gap-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0C1322]/80 p-6 shadow-[0_0_55px_rgba(124,58,237,0.10)] backdrop-blur-md sm:p-8 lg:p-10"
-          noValidate={false}
+          noValidate
         >
           <div
             aria-hidden="true"
@@ -167,10 +190,34 @@ export function ContactForm() {
             )}
           </label>
           <label className="text-xs font-bold text-slate-300">
+            {t("form.phone")}
+            <input
+              type="tel"
+              name="phone"
+              autoComplete="tel"
+              placeholder={t("form.phonePlaceholder")}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "phone-error" : undefined}
+              onChange={() =>
+                setErrors((current) => ({ ...current, phone: "" }))
+              }
+              className={fieldClass}
+            />
+            {errors.phone && (
+              <span
+                id="phone-error"
+                className="mt-2 block text-xs text-rose-300"
+              >
+                {errors.phone}
+              </span>
+            )}
+          </label>
+          <label className="text-xs font-bold text-slate-300">
             {t("form.projectType")}
             <select
               required
               name="projectType"
+              defaultValue=""
               aria-invalid={Boolean(errors.projectType)}
               aria-describedby={
                 errors.projectType ? "projectType-error" : undefined
@@ -178,13 +225,58 @@ export function ContactForm() {
               onChange={() =>
                 setErrors((current) => ({ ...current, projectType: "" }))
               }
-              className={fieldClass}
+              className={`${fieldClass} bg-slate-900 [color-scheme:dark]`}
+              style={{ backgroundColor: "#0f172a", colorScheme: "dark" }}
             >
-              <option value="">—</option>
-              <option>{t("services.web")}</option>
-              <option>{t("services.seo")}</option>
-              <option>{t("services.care")}</option>
-              <option>{t("services.other")}</option>
+              <option
+                value=""
+                disabled
+                className="bg-slate-900 text-white"
+              >
+                {t("form.projectTypePlaceholder")}
+              </option>
+              <option
+                value={t("services.planStart")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.planStart")}
+              </option>
+              <option
+                value={t("services.planEssential")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.planEssential")}
+              </option>
+              <option
+                value={t("services.planPremium")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.planPremium")}
+              </option>
+              <option
+                value={t("services.web")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.web")}
+              </option>
+              <option
+                value={t("services.seo")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.seo")}
+              </option>
+              <option
+                value={t("services.care")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.care")}
+              </option>
+              <option
+                value={t("services.other")}
+                className="bg-slate-900 text-white"
+              >
+                {t("services.other")}
+              </option>
             </select>
             {errors.projectType && (
               <span
@@ -219,6 +311,48 @@ export function ContactForm() {
             )}
           </label>
           <div>
+            <label className="flex items-start gap-3 text-xs leading-5 text-slate-300">
+              <input
+                required
+                type="checkbox"
+                name="privacyAccepted"
+                aria-invalid={Boolean(errors.privacyAccepted)}
+                aria-describedby={
+                  errors.privacyAccepted ? "privacy-error" : undefined
+                }
+                onChange={() =>
+                  setErrors((current) => ({
+                    ...current,
+                    privacyAccepted: "",
+                  }))
+                }
+                className="mt-1 size-4 shrink-0 accent-violet-500"
+              />
+              <span>
+                {t("privacy.acceptPrefix")}{" "}
+                <a
+                  href="#privacy-notice"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setPrivacyOpen(true);
+                  }}
+                  className="font-semibold text-violet-300 underline decoration-violet-400/60 underline-offset-2 hover:text-violet-200"
+                >
+                  {t("privacy.link")}
+                </a>
+                .
+              </span>
+            </label>
+            {errors.privacyAccepted && (
+              <span
+                id="privacy-error"
+                className="mt-2 block text-xs text-rose-300"
+              >
+                {errors.privacyAccepted}
+              </span>
+            )}
+          </div>
+          <div>
             <button
               type="submit"
               className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-violet-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
@@ -234,6 +368,40 @@ export function ContactForm() {
               {t("responseTime")}
             </p>
           </div>
+          <dialog
+            ref={privacyDialogRef}
+            id="privacy-notice"
+            aria-labelledby="privacy-title"
+            onCancel={(event) => {
+              event.preventDefault();
+              setPrivacyOpen(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                setPrivacyOpen(false);
+              }
+            }}
+            onClose={() => setPrivacyOpen(false)}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setPrivacyOpen(false);
+            }}
+            className="m-auto w-[min(36rem,calc(100%-2rem))] rounded-2xl border border-white/10 bg-[#0C1322] p-6 text-white shadow-2xl backdrop:bg-black/70 sm:p-8"
+          >
+            <h2 id="privacy-title" className="text-lg font-bold">
+              {t("privacy.title")}
+            </h2>
+            <p className="mt-4 text-sm leading-6 text-slate-300">
+              {t("privacy.notice")}
+            </p>
+            <button
+              type="button"
+              onClick={() => setPrivacyOpen(false)}
+              className="mt-6 min-h-11 rounded-md bg-violet-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-violet-500"
+            >
+              {t("privacy.close")}
+            </button>
+          </dialog>
         </form>
       </div>
     </section>

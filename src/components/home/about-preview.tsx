@@ -54,7 +54,7 @@ export function AboutPreview() {
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/[0.1]">
           <Image
-            src="/home-about-workspace.png"
+            src="/home-about-b2b.webp"
             alt={t("imageAlt")}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

@@ -64,7 +64,7 @@ export function ContactForm() {
       values.message,
     ].join("\n");
     setStatus("prepared");
-    window.location.href = `mailto:hugovi1@yahoo.fr?subject=${encodeURIComponent(`${t("mailSubject")} — ${values.name}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:studioh.soluciones@gmail.com?subject=${encodeURIComponent(`${t("mailSubject")} — ${values.name}`)}&body=${encodeURIComponent(body)}`;
   };
 
   const fieldClass =
@@ -100,7 +100,7 @@ export function ContactForm() {
               </span>
             </a>
             <a
-              href="mailto:hugovi1@yahoo.fr"
+              href="mailto:studioh.soluciones@gmail.com"
               className="flex min-h-14 items-center gap-3 text-sm text-slate-300 hover:text-white"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-violet-300">
@@ -111,7 +111,7 @@ export function ContactForm() {
                   {t("contactMethods.email")}
                 </span>
                 <span className="mt-1 block font-semibold text-white">
-                  hugovi1@yahoo.fr
+                  studioh.soluciones@gmail.com
                 </span>
               </span>
             </a>

@@ -31,9 +31,9 @@ export function CTA() {
                   <Phone size={15} aria-hidden="true" className="text-violet-300" />
                   +52 33 1489 8447
                 </a>
-                <a href="mailto:hugovi1@yahoo.fr" className="inline-flex min-h-11 items-center gap-2 hover:text-white">
+                <a href="mailto:studioh.soluciones@gmail.com" className="inline-flex min-h-11 items-center gap-2 hover:text-white">
                   <Mail size={15} aria-hidden="true" className="text-violet-300" />
-                  hugovi1@yahoo.fr
+                  studioh.soluciones@gmail.com
                 </a>
               </div>
             </div>

@@ -90,11 +90,11 @@ export function Footer() {
               WhatsApp
             </a>
             <a
-              href="mailto:hugovi1@yahoo.fr"
+              href="mailto:studioh.soluciones@gmail.com"
               className="inline-flex min-h-11 items-center gap-2 break-all text-slate-300 hover:text-white"
             >
               <Mail size={16} aria-hidden="true" className="shrink-0 text-violet-300" />
-              hugovi1@yahoo.fr
+              studioh.soluciones@gmail.com
             </a>
           </div>
         </div>
